@@ -791,6 +791,38 @@ w.date + ": Routine " + (w.routine+1) +
 " - " + w.exercises.length + " exercises"
 );
 
+  const todayWorkouts = data.workouts.filter(
+  workout => workout.date === today()
+);
+
+const todayCompleted = todayWorkouts.length > 0;
+
+document.getElementById("homeWorkoutStatus").textContent =
+  todayCompleted
+    ? "✅ Workout completed today!"
+    : "🌿 Ready for today's workout!";
+
+const weekStart = new Date(today() + "T12:00:00");
+const day = weekStart.getDay();
+
+weekStart.setDate(
+  weekStart.getDate() - ((day + 6) % 7)
+);
+
+const weekStartText =
+  weekStart.getFullYear() + "-" +
+  String(weekStart.getMonth() + 1).padStart(2, "0") + "-" +
+  String(weekStart.getDate()).padStart(2, "0");
+
+const weeklyWorkouts = data.workouts.filter(
+  workout =>
+    workout.date >= weekStartText &&
+    workout.date <= today()
+);
+
+document.getElementById("homeWeeklyWorkouts").textContent =
+  "💪 Workouts this week: " + weeklyWorkouts.length;
+
 fillList("weightHistory",
 data.weights.slice(-15).reverse(),w =>
 w.date + ": " + w.weight + " kg"
