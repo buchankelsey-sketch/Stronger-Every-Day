@@ -2,37 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stronger Every Day</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Stronger Every Day V4</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f5ed;color:#355746;
-font-family:Arial,sans-serif}
-header{background:#a8c1ae;padding:26px 12px;
-text-align:center}
-h1{margin:0;font-size:27px}
-nav{display:flex;overflow-x:auto;background:#e4ebe2;
-padding:10px;gap:8px}
-button{background:#648b72;color:white;border:0;
-border-radius:12px;padding:12px;cursor:pointer}
-nav button{flex-shrink:0}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;border-radius:18px;
-padding:20px;margin-bottom:16px;
-box-shadow:0 2px 8px #0001}
-input,select{width:100%;padding:12px;margin:8px 0;
-border:1px solid #a8c1ae;border-radius:10px}
-.stat{background:#edf3eb;padding:15px;
-border-radius:12px;margin:10px 0}
-.hidden{display:none}
-li{margin:12px 0}
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f8f5ed;
+color: #355746;
+}
+
+header {
+background: #a8c1ae;
+text-align: center;
+padding: 25px;
+}
+
+h1 {
+margin: 0;
+font-size: 27px;
+}
+
+nav {
+display: flex;
+overflow-x: auto;
+gap: 8px;
+padding: 12px;
+background: #e4ebe2;
+}
+
+button {
+background: #648b72;
+color: white;
+border: none;
+border-radius: 12px;
+padding: 12px;
+cursor: pointer;
+}
+
+nav button {
+flex-shrink: 0;
+}
+
+main {
+padding: 16px;
+max-width: 650px;
+margin: auto;
+}
+
+.card {
+background: white;
+padding: 20px;
+border-radius: 18px;
+margin-bottom: 16px;
+box-shadow: 0 2px 8px #0001;
+}
+
+input, select {
+width: 100%;
+padding: 12px;
+margin: 8px 0;
+border: 1px solid #a8c1ae;
+border-radius: 10px;
+}
+
+.hidden {
+display: none;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🌿 Stronger Every Day</h1>
 <p>Stronger. Healthier. Happier. 💚</p>
 </header>
+
 <nav>
 <button onclick="show('home')">Home</button>
 <button onclick="show('workouts')">Workouts</button>
@@ -40,19 +92,620 @@ li{margin:12px 0}
 <button onclick="show('wellness')">Wellness</button>
 <button onclick="show('progress')">Progress</button>
 </nav>
+
 <main>
+
 <section id="home">
 <div class="card">
 <h2>Hello, Kelsey! 💚</h2>
-<p>Every small step makes you stronger.</p>
-<div class="stat">💪 Workouts: <b id="workoutTotal">0</b></div>
-<div class="stat">💧 Water today: <b id="waterTotal">0</b> glasses</div>
-<div class="stat">🥗 Calories today: <b id="calTotal">0</b></div>
+<p>Every day is another opportunity to grow stronger.</p>
+<h3>🌸 Today's Dashboard</h3>
+<p>💪 Your workout progress</p>
+<p>🥑 Your nutrition goals</p>
+<p>💧 Your water intake</p>
+<p>🌿 Your daily wellness</p>
+</div>
+</section>
+  
+<section id="workouts" class="hidden">
+<div class="card">
+<h2>💪 My Workout Library</h2>
+<p>Choose your workout for today!</p>
+
+<label for="routine">Select Workout</label>
+<select id="routine" onchange="loadRoutine()">
+<option value="0">Strong & Sculpted Day 1</option>
+<option value="1">Strong & Sculpted Day 2</option>
+<option value="2">Strong & Sculpted Day 3</option>
+<option value="3">Upper Body A</option>
+<option value="4">Upper Body B</option>
+<option value="5">Upper Body C</option>
+<option value="6">Upper Body Express</option>
+<option value="7">Core & Stability</option>
+<option value="8">Core Express</option>
+<option value="9">Core & Mobility</option>
+<option value="10">Lower Body B</option>
+<option value="11">Lower Body C</option>
+<option value="12">Full Body Express</option>
+<option value="13">Full Body Bands</option>
+<option value="14">Recovery Mobility</option>
+</select>
+
+<h3>Today's Exercises</h3>
+<div id="exerciseList"></div>
+
+<button type="button" onclick="saveWorkout()">
+💚 Save Completed Workout
+</button>
+
+<h3>Workout History</h3>
+<ul id="workoutHistory"></ul>
+
 </div>
 </section>
 
-<section id="workouts" class="hidden">
+  <section id="nutrition" class="hidden">
 <div class="card">
-<h2>💪 Strong & Sculpted</h2>
-<select id="routine">
-<option>Day 1 - Full Body Strength
+<h2>🥑 My Nutrition Tracker</h2>
+<p>Fuel your body. Feel your best! 💚</p>
+
+<h3>Daily Nutrition Goals</h3>
+
+<label>Calorie Goal</label>
+<input id="calorieGoal" type="number"
+min="1" placeholder="Daily calorie target">
+
+<label>Protein Goal (g)</label>
+<input id="proteinGoal" type="number"
+min="1" placeholder="Daily protein target">
+
+<button type="button" onclick="saveGoals()">
+Save Nutrition Goals
+</button>
+
+<h3>Log a Meal</h3>
+
+<input id="mealName" placeholder="Meal or snack">
+
+<input id="mealCalories" type="number"
+min="0" placeholder="Calories">
+
+<input id="mealProtein" type="number"
+min="0" placeholder="Protein (g)">
+
+<input id="mealCarbs" type="number"
+min="0" placeholder="Carbohydrates (g)">
+
+<input id="mealFat" type="number"
+min="0" placeholder="Fat (g)">
+
+<button type="button" onclick="saveMeal()">
+🥗 Add Meal
+</button>
+
+<h3>Today's Nutrition</h3>
+<div id="nutritionSummary"></div>
+
+<h3>Meal History</h3>
+<ul id="mealHistory"></ul>
+
+</div>
+</section>
+
+<section id="wellness" class="hidden">
+<div class="card">
+<h2>🌸 My Daily Wellness</h2>
+<p>Take care of yourself, inside and out.</p>
+
+<h3>💧 Water Tracker</h3>
+
+<p>
+Glasses today:
+<strong id="waterCount">0</strong>
+</p>
+
+<button type="button" onclick="addWater()">
++ Add Glass
+</button>
+
+<button type="button" onclick="removeWater()">
+- Remove Glass
+</button>
+
+<h3>😴 Sleep Tracker</h3>
+
+<label>Hours of Sleep</label>
+<input id="sleepHours" type="number"
+min="0" max="24" step="0.5"
+placeholder="Hours slept">
+
+<h3>⚡ Energy Level</h3>
+
+<select id="energyLevel">
+<option value="1">1 - Very Low</option>
+<option value="2">2 - Low</option>
+<option value="3">3 - Moderate</option>
+<option value="4">4 - Good</option>
+<option value="5">5 - Excellent</option>
+</select>
+
+<h3>🚶 Daily Steps</h3>
+
+<input id="dailySteps" type="number"
+min="0" placeholder="Steps today">
+
+<h3>🌿 Daily Habits</h3>
+
+<label>
+<input type="checkbox" id="habitMovement">
+Movement completed
+</label>
+
+<label>
+<input type="checkbox" id="habitStretch">
+Stretching completed
+</label>
+
+<label>
+<input type="checkbox" id="habitMindful">
+Mindfulness completed
+</label>
+
+<button type="button" onclick="saveWellness()">
+💚 Save Wellness Check-in
+</button>
+
+</div>
+</section>
+
+  <section id="progress" class="hidden">
+<div class="card">
+<h2>📈 My Progress</h2>
+
+<h3>⚖️ Weight Tracker</h3>
+<label>Today's Weight (kg)</label>
+<input id="bodyWeight" type="number"
+min="1" max="500" step="0.1">
+
+<button type="button" onclick="saveWeight()">
+Save Weight
+</button>
+
+<h3>Weight History</h3>
+<ul id="weightHistory"></ul>
+
+<h3>💪 Workout Progress</h3>
+<p id="workoutSummary"></p>
+
+<h3>🌸 My Wellness Journey</h3>
+<p id="wellnessSummary"></p>
+
+<h3>💾 Protect My Progress</h3>
+<button type="button" onclick="exportData()">
+Download Backup
+</button>
+
+<label>Restore Backup</label>
+<input id="restoreFile" type="file"
+accept=".json,application/json"
+onchange="restoreData(event)">
+
+<p>
+Your information is stored locally
+on this device. Back up regularly.
+</p>
+
+</div>
+</section>
+
+</main>
+
+<script>
+const routines = [
+["Goblet Squat","Dumbbell Bench Press",
+"Bent-Over Row","Plank"],
+
+["Romanian Deadlift","Shoulder Press",
+"Reverse Lunge","Dead Bug"],
+
+["Step-Up","Lat Pulldown",
+"Glute Bridge","Side Plank"],
+
+["Chest Press","Seated Row","Biceps Curl"],
+
+["Shoulder Press","Lat Pulldown",
+"Triceps Extension"],
+
+["Incline Press","One-Arm Row",
+"Lateral Raise"],
+
+["Push-Up","Dumbbell Row","Biceps Curl"],
+
+["Bird Dog","Dead Bug","Side Plank"],
+
+["Plank","Crunch","Dead Bug"],
+
+["Cat-Cow","Bird Dog",
+"Hip Flexor Stretch"],
+
+["Squat","Romanian Deadlift",
+"Calf Raise"],
+
+["Reverse Lunge","Glute Bridge",
+"Step-Up"],
+
+["Squat","Push-Up","Dumbbell Row"],
+
+["Band Squat","Band Row","Band Press"],
+
+["Hamstring Stretch",
+"Hip Flexor Stretch",
+"Thoracic Rotation"]
+];
+
+const storageKey = "strongerEveryDayV4";
+
+let data = {};
+
+try {
+data = JSON.parse(
+localStorage.getItem(storageKey) || "{}"
+);
+} catch(error) {
+data = {};
+}
+
+data.workouts ||= [];
+data.meals ||= [];
+data.weights ||= [];
+data.wellness ||= {};
+data.goals ||= {
+calories: 2000,
+protein: 110
+};
+
+function today() {
+const d = new Date();
+const y = d.getFullYear();
+const m = String(d.getMonth()+1).padStart(2,"0");
+const day = String(d.getDate()).padStart(2,"0");
+return y+"-"+m+"-"+day;
+}
+
+function currentWellness() {
+if (!data.wellness[today()]) {
+data.wellness[today()] = {
+water:0,
+sleep:0,
+energy:3,
+steps:0,
+movement:false,
+stretch:false,
+mindful:false
+};
+}
+return data.wellness[today()];
+}
+
+function saveData() {
+try {
+localStorage.setItem(
+storageKey, JSON.stringify(data)
+);
+} catch(error) {
+alert("Storage unavailable. Export a backup.");
+}
+}
+
+function show(page) {
+document.querySelectorAll("main section")
+.forEach(function(section) {
+section.classList.toggle(
+"hidden", section.id !== page
+);
+});
+refresh();
+}
+
+function loadRoutine() {
+const selected = Number(
+document.getElementById("routine").value
+);
+
+const container =
+document.getElementById("exerciseList");
+
+container.replaceChildren();
+
+routines[selected].forEach(function(name) {
+const card = document.createElement("div");
+card.className = "card";
+
+const heading = document.createElement("h4");
+heading.textContent = name;
+card.appendChild(heading);
+
+const done = document.createElement("input");
+done.type = "checkbox";
+done.className = "exerciseDone";
+done.style.width = "auto";
+
+const label = document.createElement("label");
+label.append(done, " Completed");
+card.appendChild(label);
+
+[
+["Sets","sets",3],
+["Reps","reps",10],
+["Weight (kg)","weight",0]
+].forEach(function(field) {
+const label = document.createElement("label");
+label.textContent = field[0];
+
+const input = document.createElement("input");
+input.type = "number";
+input.min = "0";
+input.value = field[2];
+input.className = field[1];
+
+label.appendChild(input);
+card.appendChild(label);
+});
+
+container.appendChild(card);
+});
+}
+
+function saveWorkout() {
+const selected = Number(
+document.getElementById("routine").value
+);
+
+const completed = [];
+
+document.querySelectorAll(
+"#exerciseList .card"
+).forEach(function(card) {
+
+if (!card.querySelector(".exerciseDone").checked) {
+return;
+}
+
+completed.push({
+name:card.querySelector("h4").textContent,
+sets:Number(card.querySelector(".sets").value),
+reps:Number(card.querySelector(".reps").value),
+weight:Number(card.querySelector(".weight").value)
+});
+});
+
+if (!completed.length) {
+alert("Select at least one completed exercise.");
+return;
+}
+
+data.workouts.push({
+date:today(),
+routine:selected,
+exercises:completed
+});
+
+saveData();
+refresh();
+alert("Workout saved! Great job, Kelsey! 💚");
+}
+
+  function numberValue(id) {
+const value = Number(document.getElementById(id).value);
+return Number.isFinite(value) ? value : 0;
+}
+
+function saveGoals() {
+const calories = numberValue("calorieGoal");
+const protein = numberValue("proteinGoal");
+
+if (calories <= 0 || protein <= 0) {
+alert("Please enter valid nutrition goals.");
+return;
+}
+
+data.goals = {calories, protein};
+saveData();
+refresh();
+alert("Nutrition goals saved! 💚");
+}
+
+function saveMeal() {
+const name = document.getElementById("mealName").value.trim();
+
+if (!name) {
+alert("Please enter a meal name.");
+return;
+}
+
+const calories = numberValue("mealCalories");
+const protein = numberValue("mealProtein");
+const carbs = numberValue("mealCarbs");
+const fat = numberValue("mealFat");
+
+if ([calories,protein,carbs,fat].some(v => v < 0)) {
+alert("Nutrition values cannot be negative.");
+return;
+}
+
+data.meals.push({
+date:today(),
+name,calories,protein,carbs,fat
+});
+
+saveData();
+document.getElementById("mealName").value = "";
+refresh();
+alert("Meal saved! 🥑");
+}
+
+function addWater() {
+currentWellness().water++;
+saveData();
+refresh();
+}
+
+function removeWater() {
+const w = currentWellness();
+w.water = Math.max(0,w.water-1);
+saveData();
+refresh();
+}
+
+function saveWellness() {
+const sleep = numberValue("sleepHours");
+const steps = numberValue("dailySteps");
+
+if (sleep < 0 || sleep > 24 || steps < 0) {
+alert("Please check your sleep and steps.");
+return;
+}
+
+const w = currentWellness();
+
+w.sleep = sleep;
+w.energy = numberValue("energyLevel");
+w.steps = steps;
+w.movement = document.getElementById("habitMovement").checked;
+w.stretch = document.getElementById("habitStretch").checked;
+w.mindful = document.getElementById("habitMindful").checked;
+
+saveData();
+refresh();
+alert("Wellness check-in saved! 🌸");
+}
+
+function saveWeight() {
+const weight = numberValue("bodyWeight");
+
+if (weight <= 0 || weight > 500) {
+alert("Please enter a valid weight.");
+return;
+}
+
+data.weights.push({
+date:today(),
+weight
+});
+
+saveData();
+refresh();
+alert("Weight recorded! 💚");
+}
+
+function fillList(id,items,formatter) {
+const list = document.getElementById(id);
+list.replaceChildren();
+
+items.forEach(function(item) {
+const li = document.createElement("li");
+li.textContent = formatter(item);
+list.appendChild(li);
+});
+}
+
+function refresh() {
+const w = currentWellness();
+
+document.getElementById("waterCount").textContent = w.water;
+
+const mealsToday = data.meals.filter(
+m => m.date === today()
+);
+
+const calories = mealsToday.reduce(
+(sum,m) => sum + m.calories,0
+);
+
+const protein = mealsToday.reduce(
+(sum,m) => sum + m.protein,0
+);
+
+document.getElementById("nutritionSummary").textContent =
+calories + " / " + data.goals.calories +
+" calories | " + protein + " / " +
+data.goals.protein + "g protein";
+
+fillList("mealHistory",mealsToday,m =>
+m.name + ": " + m.calories +
+" calories, " + m.protein + "g protein"
+);
+
+fillList("workoutHistory",
+data.workouts.slice(-10).reverse(),w =>
+w.date + ": Routine " + (w.routine+1) +
+" - " + w.exercises.length + " exercises"
+);
+
+fillList("weightHistory",
+data.weights.slice(-15).reverse(),w =>
+w.date + ": " + w.weight + " kg"
+);
+
+document.getElementById("workoutSummary").textContent =
+"Total workouts completed: " + data.workouts.length;
+
+document.getElementById("wellnessSummary").textContent =
+"Today: " + w.water + " glasses of water, " +
+w.sleep + " hours of sleep, " +
+w.steps + " steps.";
+
+document.getElementById("calorieGoal").value =
+data.goals.calories;
+
+document.getElementById("proteinGoal").value =
+data.goals.protein;
+}
+
+function exportData() {
+const blob = new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = "stronger-every-day-v4-backup.json";
+link.click();
+
+setTimeout(function() {
+URL.revokeObjectURL(link.href);
+},1000);
+}
+
+async function restoreData(event) {
+const file = event.target.files[0];
+if (!file) return;
+
+try {
+const imported = JSON.parse(await file.text());
+
+if (!Array.isArray(imported.workouts) ||
+!Array.isArray(imported.meals) ||
+!Array.isArray(imported.weights) ||
+!imported.wellness || !imported.goals) {
+throw new Error("Invalid backup");
+}
+
+if (confirm("Replace your current tracking data?")) {
+data = imported;
+saveData();
+refresh();
+alert("Backup restored! 💚");
+}
+} catch(error) {
+alert("Unable to restore this backup.");
+}
+}
+
+loadRoutine();
+refresh();
+
+</script>
+</body>
+</html>
