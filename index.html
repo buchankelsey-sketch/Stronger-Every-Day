@@ -753,6 +753,29 @@ m.name + ": " + m.calories +
 " calories, " + m.protein + "g protein"
 );
 
+  const calorieGoal = Number(data.goals.calories) || 2000;
+const proteinGoal = Number(data.goals.protein) || 110;
+
+const caloriePercent = Math.min(
+  100, Math.max(0, (calories / calorieGoal) * 100)
+);
+
+const proteinPercent = Math.min(
+  100, Math.max(0, (protein / proteinGoal) * 100)
+);
+
+document.getElementById("homeCaloriesBar").style.width =
+  caloriePercent + "%";
+
+document.getElementById("homeProteinBar").style.width =
+  proteinPercent + "%";
+
+document.getElementById("homeCaloriesText").textContent =
+  calories + " of " + calorieGoal + " calories";
+
+document.getElementById("homeProteinText").textContent =
+  protein + " of " + proteinGoal + "g protein";
+
 fillList("workoutHistory",
 data.workouts.slice(-10).reverse(),w =>
 w.date + ": Routine " + (w.routine+1) +
