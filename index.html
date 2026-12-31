@@ -138,16 +138,61 @@ input, select {
 <main>
 
 <section id="home">
+
 <div class="card">
-<h2>Hello, Kelsey! 💚</h2>
-<p>Every day is another opportunity to grow stronger.</p>
-<h3>🌸 Today's Dashboard</h3>
-<p>💪 Your workout progress</p>
-<p>🥑 Your nutrition goals</p>
-<p>💧 Your water intake</p>
-<p>🌿 Your daily wellness</p>
+<h2>Good Morning, Kelsey! 🌿</h2>
+<p>Every day is a chance to become stronger.</p>
+<h3>✨ Your Wellness Dashboard</h3>
 </div>
+
+<div class="card">
+<h3>💪 Today's Workout</h3>
+<p>Show up for yourself today!</p>
+<button type="button" onclick="show('workouts')">
+Start Workout →
+</button>
+</div>
+
+<div class="card">
+<h3>💧 Daily Hydration</h3>
+<p>Stay hydrated and feel your best.</p>
+<div style="background:#e4eee8;border-radius:20px;height:14px;">
+<div style="background:#7fa892;width:0%;height:14px;border-radius:20px;"></div>
+</div>
+<p>Track your water intake in Wellness.</p>
+<button type="button" onclick="show('wellness')">
+Track Water →
+</button>
+</div>
+
+<div class="card">
+<h3>🥑 Daily Nutrition</h3>
+<p>Fuel your body. Nourish your mind.</p>
+<p>🔥 Calories Goal: 2,000</p>
+<p>💚 Protein Goal: 110g</p>
+<button type="button" onclick="show('nutrition')">
+Log Your Meals →
+</button>
+</div>
+
+<div class="card">
+<h3>🌸 Mind & Body</h3>
+<p>Small healthy habits create lasting change.</p>
+<button type="button" onclick="show('wellness')">
+Daily Wellness Check-In →
+</button>
+</div>
+
+<div class="card">
+<h3>📈 Your Progress</h3>
+<p>Celebrate how far you've come!</p>
+<button type="button" onclick="show('progress')">
+View My Progress →
+</button>
+</div>
+
 </section>
+
   
 <section id="workouts" class="hidden">
 <div class="card">
