@@ -703,6 +703,19 @@ list.appendChild(li);
 
 function refresh() {
 const w = currentWellness();
+const waterGoal = 8;
+const waterAmount = Number(w.water) || 0;
+
+const waterPercent = Math.min(
+  100,
+  (waterAmount / waterGoal) * 100
+);
+
+document.getElementById("homeWaterBar").style.width =
+  waterPercent + "%";
+
+document.getElementById("homeWaterText").textContent =
+  waterAmount + " of 8 glasses today";
 
 document.getElementById("waterCount").textContent = w.water;
 
