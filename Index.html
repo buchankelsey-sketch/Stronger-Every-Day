@@ -577,11 +577,16 @@ done.style.width = "auto";
 const label = document.createElement("label");
 label.append(done, " Completed");
 card.appendChild(label);
+const isPlank = name.toLowerCase().includes("plank");
+
+const recommendedSets = 3;
+const recommendedReps = isPlank ? 30 : 10;
 
 [
-["Sets","sets",3],
-["Reps","reps",10],
+["Sets","sets",recommendedSets],
+[isPlank ? "Seconds" : "Reps","reps",recommendedReps],
 ["Weight (lbs)","weight",0]
+
 ].forEach(function(field) {
 const label = document.createElement("label");
 label.textContent = field[0];
