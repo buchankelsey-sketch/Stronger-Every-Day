@@ -544,6 +544,20 @@ const heading = document.createElement("h4");
 heading.textContent = name;
 card.appendChild(heading);
 
+const previous = data.workouts
+  .slice()
+  .reverse()
+  .flatMap(workout => workout.exercises || [])
+  .find(exercise => exercise.name === name);
+
+const previousWeight = document.createElement("p");
+
+previousWeight.textContent = previous
+  ? "Previous weight: " + previous.weight + " lbs"
+  : "No previous weight recorded";
+
+card.appendChild(previousWeight);
+
 const done = document.createElement("input");
 done.type = "checkbox";
 done.className = "exerciseDone";
